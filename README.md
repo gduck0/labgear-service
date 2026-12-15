@@ -2,7 +2,9 @@
 
 ![학과 기자재 예약 서비스 LabGear. 학생은 달력에서 예약 기간을 고르고 관리자는 대여와 반납을 기록합니다. 오른쪽에 실제 학생 예약 달력과 관리자 대여 화면이 있습니다.](docs/images/readme-overview.webp)
 
-학생은 실습 기자재를 기간 단위로 예약하고, 관리자는 대여와 반납을 처리합니다. **개인 프로젝트**로 백엔드를 직접 설계하고 구현했으며, MySQL 통합 테스트와 CI를 구성했습니다.
+학생은 실습 기자재를 기간 단위로 예약하고, 관리자는 대여와 반납을 처리합니다. **개인 프로젝트**로 백엔드를 설계하고 구현했습니다.
+
+**실행 환경** · 로컬에서 실행하며, [GitHub Actions](.github/workflows/ci.yml)에서 MySQL 통합 테스트와 화면 빌드를 검증합니다.
 
 | 동시 요청 | 설계 선택 | 실제 MySQL에서 확인한 결과 |
 | --- | --- | --- |
@@ -106,6 +108,12 @@ export LABGEAR_TEST_DB_PASSWORD='테스트용 비밀번호'
 ```
 
 [테스트 DB 설정](src/test/resources/application.properties)
+
+대여와 반납만 확인하려면 테스트 DB 설정 후 아래 명령을 실행합니다. 테스트가 계정과 기자재, 예약을 준비하고 모의 관리자 권한으로 대여·반납 API를 호출합니다. 별도의 관리자 계정은 필요 없습니다.
+
+```bash
+./gradlew test --tests 'com.gduck0.labgear.ReservationRentalReturnIntegrationTest.adminCanRentAndReturnReservation'
+```
 
 CI에서는 MySQL 테스트 컨테이너와 계정을 자동 구성합니다. 일반 회원가입 계정에는 `USER` 역할이 부여되므로, 관리자 기능을 수동 검증할 때는 별도의 `ADMIN` 계정이 필요합니다.
 
